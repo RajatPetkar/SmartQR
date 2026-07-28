@@ -25,7 +25,9 @@ import {
   LuTrendingUp,
   LuTags,
   LuSettings,
-  LuRefreshCw
+  LuRefreshCw,
+  LuSmartphone,
+  LuSparkles
 } from 'react-icons/lu';
 
 const Dashboard = () => {
@@ -224,6 +226,95 @@ const Dashboard = () => {
 
   return (
     <div className="dashboard-page">
+
+      {/* ── SmartQR App Download Banner ── */}
+      <div style={{
+        background: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%)',
+        borderRadius: '20px',
+        padding: '24px 32px',
+        marginBottom: '28px',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: '24px',
+        boxShadow: '0 8px 32px rgba(99,102,241,0.35)',
+        flexWrap: 'wrap',
+        position: 'relative',
+        overflow: 'hidden'
+      }}>
+        {/* Background decoration */}
+        <div style={{
+          position: 'absolute', top: '-40px', right: '180px',
+          width: '180px', height: '180px',
+          borderRadius: '50%',
+          background: 'rgba(255,255,255,0.07)',
+          pointerEvents: 'none'
+        }} />
+        <div style={{
+          position: 'absolute', bottom: '-50px', right: '60px',
+          width: '220px', height: '220px',
+          borderRadius: '50%',
+          background: 'rgba(255,255,255,0.05)',
+          pointerEvents: 'none'
+        }} />
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: '20px', flex: 1 }}>
+          <div style={{
+            background: 'rgba(255,255,255,0.18)',
+            borderRadius: '16px',
+            width: '60px', height: '60px',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            flexShrink: 0
+          }}>
+            <LuSmartphone size={30} color="#fff" />
+          </div>
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+              <h2 style={{ color: '#fff', fontSize: '18px', fontWeight: 700, margin: 0 }}>SmartQR Customer App</h2>
+              <span style={{
+                background: 'rgba(255,255,255,0.25)',
+                color: '#fff',
+                fontSize: '11px',
+                fontWeight: 600,
+                padding: '2px 8px',
+                borderRadius: '20px',
+                letterSpacing: '0.5px'
+              }}>Android</span>
+            </div>
+            <p style={{ color: 'rgba(255,255,255,0.8)', fontSize: '13px', margin: 0 }}>
+              Share this APK with your customers — lets them scan QR codes, browse products &amp; place orders.
+            </p>
+          </div>
+        </div>
+
+        <a
+          id="download-smartqr-apk"
+          href="/smartqr.apk"
+          download="SmartQR.apk"
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '8px',
+            background: '#fff',
+            color: '#6366f1',
+            fontWeight: 700,
+            fontSize: '14px',
+            padding: '12px 24px',
+            borderRadius: '12px',
+            textDecoration: 'none',
+            boxShadow: '0 4px 16px rgba(0,0,0,0.15)',
+            transition: 'transform 0.15s, box-shadow 0.15s',
+            flexShrink: 0,
+            whiteSpace: 'nowrap'
+          }}
+          onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 8px 24px rgba(0,0,0,0.2)'; }}
+          onMouseLeave={e => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.boxShadow = '0 4px 16px rgba(0,0,0,0.15)'; }}
+        >
+          <LuDownload size={16} />
+          Download APK
+        </a>
+      </div>
+
       <div className="page-header">
         <div>
           <h1 className="page-title"><LuLayoutDashboard /> Smart Dashboard</h1>
